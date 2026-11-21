@@ -23,3 +23,8 @@
 ## 1.0.5
 - Use the Prusa Connect 0.1.0-beta.1 image.
 - Prepare persistent writable directories for UID/GID 10001.
+
+## 1.0.10
+- Broaden response rewriting to every MIME type so embedded frontend entry documents and bundles with non-standard content types receive the Home Assistant Ingress prefix.
+- Forward both X-Ingress-Path and X-Forwarded-Prefix to the upstream server.
+- Keep the known-working Prusa Connect 0.1.0-beta.1 image and existing persistent mount paths; direct access remains unprefixed when no Ingress header is present.
