@@ -7,7 +7,7 @@ Home Assistant OS add-on wrapper for the official Prusa Connect server.
 - `aarch64` (64-bit ARM, including Raspberry Pi 4/5 with 64-bit Home Assistant OS)
 - `amd64`
 
-The add-on uses the official Prusa Connect container image as its base. The upstream image is pinned to `0.2.1` in `prusa_connect/Dockerfile`.
+The add-on uses the official Prusa Connect container image as its base. The upstream image is pinned to `0.2.0` in `prusa_connect/Dockerfile`.
 
 ## Install
 
