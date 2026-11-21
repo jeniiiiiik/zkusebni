@@ -1,16 +1,10 @@
 # Changelog
 
-## 1.0.0
-
-- Initial Home Assistant OS add-on packaging.
-- ARM64 and AMD64 support.
-- Based on the official Prusa Connect container image 0.2.1.
-- Persistent add-on configuration and shared print-file storage.
-
-## 1.0.3
-
-- Pin the upstream Prusa Connect image to 0.2.0, matching the official container deployment example.
+## 1.0.5
+- Replace unresolvable upstream image tags 0.2.0/0.2.1 with the published `0.1.0-beta.1` release tag listed by upstream.
+- Use modern Home Assistant `app_config` mapping and persistent storage mappings.
+- Prepare all writable mount roots for upstream UID/GID 10001 without recursively chowning large storage trees.
+- Enable Ingress request streaming for larger uploads.
 
 ## 1.0.4
-
-- Use Prusa's Docker Hub mirror for the upstream Prusa Connect 0.2.1 image.
+- Previous Docker Hub image reference; did not resolve in the supplied Supervisor log.

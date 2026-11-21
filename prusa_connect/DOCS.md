@@ -1,40 +1,23 @@
-# Prusa Connect
+# Prusa Connect – documentation
 
-## First start
+After installation, start the add-on and open **Prusa Connect** from the Home Assistant sidebar. The service listens on TCP `8080` for the web application, API and printer connections.
 
-Start the add-on and open its Web UI. The Prusa Connect first-run wizard should appear. Complete the account and authentication setup.
+## Persistent folders
 
-If the wizard asks for a local file storage directory, use:
+- `/config/config.yaml` – optional Prusa Connect configuration file.
+- `/config/config.d` – writable configuration overlay and state.
+- `/storage` – uploaded print/storage data.
+- `/data` – private persistent app data managed by Home Assistant.
+- `/files` – files area.
 
-`/data/storage`
+The add-on maps `/config` to its public app-config directory, `/storage` to Home Assistant `/share`, and `/files` to Home Assistant `/media`. Back up the Home Assistant instance before upgrading or changing these mappings.
 
-## Access
+## Printer connection
 
-- Web UI: `http://<Home Assistant IP>:8080`
-- Health endpoint: `http://<Home Assistant IP>:8080/api/v1/health`
-- API reference: `http://<Home Assistant IP>:8080/docs`
+Configure printers to connect to the Home Assistant host IP on TCP port `8080`. mDNS discovery is not guaranteed through the default add-on bridge network; manual connection is available.
 
 ## Troubleshooting
 
-### Add-on starts but the web page is unavailable
-
-Check that TCP port 8080 is not already used by another service. Review the add-on log and confirm the add-on is running.
-
-### Printer cannot connect
-
-Use the Home Assistant host's LAN IP address, not `localhost`, in the printer connection settings. Ensure TCP port 8080 is allowed by the LAN firewall.
-
-### Permission errors
-
-The startup wrapper changes ownership of `/config`, `/data/storage`, `/data` and `/tmp` to UID/GID 10001 before starting Prusa Connect. If the add-on log shows a `setpriv` error, confirm that the image build completed and that `util-linux` was installed.
-
-## Data backup
-
-Back up the Home Assistant add-on configuration and the shared folder used for `/data/storage` before updating or removing the add-on.
-
-
-## Sidebar and port
-
-The add-on registers a `Prusa Connect` item in the Home Assistant sidebar through ingress. The icon is supplied as `icon.png`.
-
-To change the LAN port, use the add-on **Configuration → Network** section and change the host-side mapping for `8080/tcp`. Keep the container port at 8080.
+- If the add-on fails to build, check the Supervisor log for the exact `FROM` image/tag error. This package uses the upstream `0.1.0-beta.1` release tag rather than the previously failing `0.2.0`/`0.2.1` references.
+- If the add-on starts but the UI is unavailable, verify that TCP port `8080` is not occupied by another service.
+- Health endpoint: `http://<home-assistant-host>:8080/api/v1/health`.
