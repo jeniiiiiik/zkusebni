@@ -1,9 +1,14 @@
 # Changelog
 
+## 1.0.7
+- Fix Nginx startup by declaring daemon mode only in nginx.conf.
+- Fix upstream CLI invocation: pass `core` before its `-addr` flag.
+- Keep the backend private on 127.0.0.1:8081 and Nginx on internal port 8080.
+- Keep the configurable host-side port mapping and the existing persistent paths.
+- Prefix absolute frontend asset and API URLs only when Home Assistant Ingress supplies X-Ingress-Path.
+
 ## 1.0.6
-- Add an Nginx front proxy to prefix frontend assets and API URLs when Home Assistant Ingress supplies X-Ingress-Path.
-- Keep direct access on the user-selected host port; backend remains private on container port 8081.
-- Keep the previously working Prusa Connect base image and persistent data paths.
+- Experimental Nginx reverse proxy; startup errors fixed in 1.0.7.
 
 ## 1.0.5
 - Use the Prusa Connect 0.1.0-beta.1 image.

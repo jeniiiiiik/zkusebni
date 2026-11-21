@@ -1,26 +1,35 @@
 #!/bin/sh
 set -eu
 
+# The upstream image runs Prusa Connect as UID/GID 10001.
+# Keep the same persistent paths as 1.0.5/1.0.6; do not recursively chown data.
 for dir in /config /config/config.d /storage /data /files /tmp; do
     mkdir -p "$dir"
     chown 10001:10001 "$dir"
 done
 
-# Run the Prusa Connect backend on a private container port. Nginx is the
-# public listener for both direct access and Home Assistant Ingress.
-setpriv --reuid=10001 --regid=10001 --clear-groups /prusa_connect -addr 127.0.0.1:8081 "$@" &
+# The upstream CLI syntax is: /prusa_connect core [flags].
+# The -addr flag belongs AFTER the "core" subcommand.
+setpriv --reuid=10001 --regid=10001 --clear-groups \
+    /prusa_connect "$@" -addr 127.0.0.1:8081 &
 backend_pid=$!
 
-# Stop the backend when Supervisor stops the app.
-trap 'kill "$backend_pid" 2>/dev/null || true; wait "$backend_pid" 2>/dev/null || true' TERM INT
-nginx -g 'daemon off;' &
+# nginx.conf sets daemon off. Run both services under this wrapper so a
+# backend crash cannot leave a healthy-looking proxy serving 502 responses.
+nginx &
 nginx_pid=$!
 
-# Exit if either process exits; Supervisor will restart the app.
+cleanup() {
+    kill "$backend_pid" "$nginx_pid" 2>/dev/null || true
+    wait "$backend_pid" 2>/dev/null || true
+    wait "$nginx_pid" 2>/dev/null || true
+}
+trap cleanup TERM INT EXIT
+
 while kill -0 "$backend_pid" 2>/dev/null && kill -0 "$nginx_pid" 2>/dev/null; do
     sleep 2
 done
-kill "$backend_pid" "$nginx_pid" 2>/dev/null || true
-wait "$backend_pid" 2>/dev/null || true
-wait "$nginx_pid" 2>/dev/null || true
+
+cleanup
+trap - TERM INT EXIT
 exit 1
