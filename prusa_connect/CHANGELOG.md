@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8
+- Fix Ingress API requests by rewriting every root-relative `/api/` path in frontend responses, not only quoted path literals.
+- Rewrite root-relative `/assets/` paths the same way and include HTML responses in the rewrite filter.
+- Keep direct access unchanged when `X-Ingress-Path` is absent.
+
 ## 1.0.7
 - Fix Nginx startup by declaring daemon mode only in nginx.conf.
 - Fix upstream CLI invocation: pass `core` before its `-addr` flag.
