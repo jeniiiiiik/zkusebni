@@ -7,7 +7,7 @@ Repository for the Prusa Connect add-on. The add-on is intended for Home Assista
 1. In Home Assistant open **Settings → Apps → App Store → ⋮ → Repositories**.
 2. Add `https://github.com/jeniiiiiik/zkusebni`.
 3. Install **Prusa Connect** from this repository.
-4. Start it and open its sidebar panel (Ingress) or visit port `8080`.
+4. Start it and open its sidebar panel (Ingress) or visit the host-side port you selected in the add-on Network settings.
 
 ## Data locations
 
@@ -21,7 +21,7 @@ The upstream Prusa Connect process runs as UID/GID `10001`. The startup wrapper 
 
 ## Network discovery
 
-The web interface/API and printer listener use TCP port 8080. The add-on exposes that port and supports Home Assistant Ingress. Automatic mDNS discovery across Docker networking may require host networking; this add-on does not enable host networking by default. Printers can be configured manually to connect to the Home Assistant host address and port 8080.
+The web interface/API and printer listener use internal TCP port 8080. Choose the external host-side port in the add-on Network settings; both direct access and Home Assistant Ingress remain available. Automatic mDNS discovery across Docker networking may require host networking; this add-on does not enable host networking by default. Printers can be configured manually to connect to the Home Assistant host address and the selected host-side port.
 
 ## Upstream
 
