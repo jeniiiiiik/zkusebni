@@ -1,4 +1,4 @@
-FROM ghcr.io/prusa3d/prusa-connect:0.2.1
+FROM ghcr.io/prusa3d/prusa-connect:0.2.0
 
 USER root
 
