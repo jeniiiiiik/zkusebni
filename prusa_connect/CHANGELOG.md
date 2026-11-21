@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.9
+- Include `text/html` in Nginx sub_filter response types so the initial HTML document rewrites absolute `/assets/` and `/api/` paths for Home Assistant Ingress.
+- Keep direct access unchanged when `X-Ingress-Path` is absent.
+- Fix the 1.0.8 omission confirmed by browser Network logs: HTML asset URLs were not rewritten.
+
 ## 1.0.8
 - Fix Ingress API requests by rewriting every root-relative `/api/` path in frontend responses, not only quoted path literals.
 - Rewrite root-relative `/assets/` paths the same way and include HTML responses in the rewrite filter.
