@@ -1,5 +1,5 @@
 # Prusa Connect upstream image; keep the known-working base release.
-FROM ghcr.io/prusa3d/prusa-connect:0.1.0-beta.1
+FROM ghcr.io/prusa3d/prusa-connect:0.1.0-beta.2
 
 USER root
 RUN apt-get update \

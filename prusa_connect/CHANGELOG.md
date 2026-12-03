@@ -28,3 +28,10 @@
 - Broaden response rewriting to every MIME type so embedded frontend entry documents and bundles with non-standard content types receive the Home Assistant Ingress prefix.
 - Forward both X-Ingress-Path and X-Forwarded-Prefix to the upstream server.
 - Keep the known-working Prusa Connect 0.1.0-beta.1 image and existing persistent mount paths; direct access remains unprefixed when no Ingress header is present.
+
+
+## 1.0.10 (upstream update)
+- Keep the Home Assistant add-on version at 1.0.10.
+- Update the bundled upstream Prusa Connect container image from 0.1.0-beta.1 to 0.1.0-beta.2.
+- Preserve the existing Home Assistant add-on slug, port mapping, Ingress proxy, and persistent mount paths.
+- Prusa Connect beta.2 includes upstream data/configuration changes; back up Home Assistant before first start so the upstream migration can be rolled back if needed.
