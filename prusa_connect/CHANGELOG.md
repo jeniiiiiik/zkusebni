@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.11
+## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
 - Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.
 - Document the beta.3 database migration compatibility warning: take a full Home Assistant backup before upgrading and restore it for rollback to an older server version.

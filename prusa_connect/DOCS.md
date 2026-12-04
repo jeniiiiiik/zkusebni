@@ -1,6 +1,6 @@
 # Prusa Connect – Home Assistant add-on
 
-This package uses Home Assistant add-on version **1.0.11** and upstream Prusa Connect image **0.1.0-beta.3**.
+This package uses Home Assistant add-on version **2.0.0** and upstream Prusa Connect image **0.1.0-beta.3**.
 
 The add-on exposes internal TCP port 8080. In Home Assistant's Network settings, choose any available host-side port for `8080/tcp`; direct access is `http://<Home-Assistant-IP>:<chosen-host-port>`. Home Assistant Ingress also targets internal port 8080 and is available from the sidebar.
 
