@@ -15,14 +15,10 @@ RUN git init . \
     && git fetch --depth 1 origin "${UPSTREAM_COMMIT}" \
     && git checkout --detach FETCH_HEAD
 # Build workspace packages in the same dependency order used by upstream.
-COPY packages/standards ./packages/standards
 RUN cd packages/typescript && pnpm install --frozen-lockfile
 RUN cd packages/typescript && pnpm run build
-COPY docs/errors/error-codes.json ./docs/errors/error-codes.json
 RUN cd packages/svelte && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build
-COPY packages/fractal/client ./packages/fractal/client
 RUN cd packages/fractal/client && pnpm install --frozen-lockfile && pnpm run build
-COPY frontend ./frontend
 RUN cd frontend && pnpm install --frozen-lockfile
 RUN cd frontend && pnpm run build && test -f dist/index.html
 
