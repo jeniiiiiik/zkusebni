@@ -1,6 +1,6 @@
 # Prusa Connect – Home Assistant add-on repository
 
-Repository for the Prusa Connect add-on. Add-on version: **1.0.10**; bundled upstream Prusa Connect version: **0.1.0-beta.2**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
+Repository for the Prusa Connect add-on. Add-on version: **1.0.11**; bundled upstream Prusa Connect version: **0.1.0-beta.3**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
 
 ## Installation
 
@@ -22,6 +22,10 @@ The upstream Prusa Connect process runs as UID/GID `10001`. The startup wrapper 
 ## Network discovery
 
 The web interface/API and printer listener use internal TCP port 8080. Nginx rewrites root-relative frontend API and asset URLs in HTML, JavaScript, and CSS using Home Assistant’s `X-Ingress-Path` header for Ingress access; with direct access, paths remain rooted at `/`. Choose the external host-side port in the add-on Network settings; both direct access and Home Assistant Ingress remain available. Automatic mDNS discovery across Docker networking may require host networking; this add-on does not enable host networking by default. Printers can be configured manually to connect to the Home Assistant host address and the selected host-side port.
+
+## Upgrade notes
+
+The upstream beta.3 release can migrate the server database in a way that prevents older server versions from opening it. Back up Home Assistant before upgrading. If rollback is needed, restore the backup taken before the upgrade; do not rely on downgrading the container image alone.
 
 ## Upstream
 
