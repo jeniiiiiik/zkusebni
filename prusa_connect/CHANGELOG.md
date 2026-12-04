@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+- Build Prusa Connect from upstream PR #161 (pinned commit `92b798b3869441b91dcb3520f40c29ded4e3bbf3`) on top of beta.3, including the container-reachable WebRTC relay and RTSP packet-tolerance fixes.
+- Publish UDP 8189 and configure the advertised Home Assistant LAN address `192.168.0.100`.
+- Preserve TCP 8080, Ingress, persistent paths and add-on identity.
+
+
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
 - Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.

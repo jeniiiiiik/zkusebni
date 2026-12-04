@@ -8,10 +8,24 @@ for dir in /config /config/config.d /storage /data /files /tmp; do
     chown 10001:10001 "$dir"
 done
 
+# Seed the WebRTC settings only when no operator config exists.
+# The explicit --config argument below makes these settings active.
+if [ ! -f /config/config.yaml ]; then
+    cat > /config/config.yaml <<'EOF'
+core:
+  webrtc:
+    udp_port: 8189
+    addresses:
+      - 192.168.0.100
+EOF
+    chmod 0644 /config/config.yaml
+    chown 10001:10001 /config/config.yaml
+fi
+
 # The upstream CLI syntax is: /prusa_connect core [flags].
 # The -addr flag belongs AFTER the "core" subcommand.
 setpriv --reuid=10001 --regid=10001 --clear-groups \
-    /prusa_connect "$@" -addr 127.0.0.1:8081 &
+    /prusa_connect "$@" --config /config/config.yaml -addr 127.0.0.1:8081 &
 backend_pid=$!
 
 # nginx.conf sets daemon off. Run both services under this wrapper so a
