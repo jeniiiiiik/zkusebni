@@ -24,3 +24,9 @@ Configure printers to connect to the Home Assistant host IP and the host-side po
 ## Upstream beta.2 upgrade note
 
 The upstream beta.2 release changes parts of the application configuration and migrates legacy camera resources from configuration files into the database on first start. Back up the Home Assistant app data before upgrading. Keep the existing app data and do not uninstall the add-on or delete its data directory during the update.
+
+
+## Updating from 1.0.10 / Prusa Connect 0.1.0-beta.2
+
+This add-on release uses the upstream image `ghcr.io/prusa3d/prusa-connect:0.2.1`.
+Before updating, create a full Home Assistant backup. Do not uninstall the add-on and do not delete its data directories. Install the updated add-on from the same repository; Home Assistant should replace the container while retaining the existing mapped data.
