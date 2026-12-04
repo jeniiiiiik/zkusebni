@@ -1,6 +1,6 @@
 # Prusa Connect – Home Assistant add-on repository
 
-Repository for the Prusa Connect add-on. Add-on version: **2.0.0**; bundled upstream Prusa Connect version: **0.1.0-beta.3**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
+Repository for the Prusa Connect add-on. Add-on version: **2.0.1**; bundled upstream Prusa Connect version: **0.1.0-beta.3**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
 
 ## Installation
 
@@ -30,3 +30,6 @@ The upstream beta.3 release can migrate the server database in a way that preven
 ## Upstream
 
 Prusa Connect: https://github.com/prusa3d/prusa-connect
+
+
+Camera live view: custom upstream PR #161 build, UDP 8189, advertised LAN address `192.168.0.100`. See `prusa_connect/DOCS.md` for existing config merge instructions.
