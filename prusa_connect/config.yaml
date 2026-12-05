@@ -16,9 +16,9 @@ panel_icon: "mdi:printer-3d"
 panel_title: "Prusa Connect"
 webui: "http://[HOST]:[PORT:8080]"
 ports:
-  8080/tcp: 8080
+  8080/tcp: 9443
 ports_description:
-  8080/tcp: "Prusa Connect web UI, API and printer connection"
+  8080/tcp: "Prusa Connect web UI, API and printer connection (host port 9443)"
 map:
   - type: app_config
     read_only: false
