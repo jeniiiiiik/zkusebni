@@ -1,9 +1,10 @@
 # Changelog
 
-## 2.0.3
-- Based on the user-supplied known-working 2.0.1 archive.
-- Rewrite root-relative `/fonts/` and `/img/` frontend resources through the Home Assistant Ingress prefix for dashboard fonts and printer images.
-- Keep existing `/assets/`, `/api/`, login behavior, Buddy3D camera setup, ports, upstream image, startup script and persistent paths unchanged.
+## 2.0.4
+- Rebuild the Ingress proxy configuration from the user-supplied known-working 2.0.1 archive.
+- Keep the original upstream image, login/API handling, ports, Buddy3D setup, startup script and persistent paths.
+- Apply consistent root-relative URL rewriting for frontend assets, API, printer images, fonts, icons and web manifest across response MIME types.
+- Disable upstream response compression for body rewriting and retain Ingress-aware redirect handling.
 
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
