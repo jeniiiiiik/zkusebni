@@ -1,6 +1,6 @@
 # Prusa Connect – Home Assistant add-on repository
 
-Repository for the Prusa Connect add-on. Add-on version: **2.0.6**; bundled upstream Prusa Connect version: **0.1.0-beta.3**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
+Repository for the Prusa Connect add-on. Add-on version: **2.0.7**; bundled upstream Prusa Connect version: **0.1.0-beta.3**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
 
 ## Installation
 
