@@ -26,10 +26,12 @@ Configure printers to connect to the Home Assistant host IP and the host-side po
 Beta.3 may migrate the database in a way that makes it unreadable by older server versions. Back up Home Assistant before upgrading. If you need to roll back, restore the complete backup made before the upgrade; changing the container image back is not sufficient. Keep the existing add-on data directory during a normal update.
 
 
-## Separate camera port
+## Buddy3D camera HTTPS port
 
-The existing web UI/API port remains on internal TCP 8080 and keeps its
-own Home Assistant host-port mapping. Camera traffic has a second listener
-on internal TCP 9443, with a separate host-port mapping in the add-on
-Network settings. By default, connect the camera to
-`http://<Home-Assistant-IP>:9443`.
+The original HTTP web/API listener remains on internal TCP 8080 and retains
+its independently configurable Home Assistant host-port mapping. A separate
+HTTPS listener is available on internal TCP 9443 for the Buddy3D camera.
+The camera should use `192.168.0.100:9443` and trust the certificate stored
+as `self-signed.pem` in its `local_cfg.tar`. The matching server certificate
+and private key are included in this personal add-on build. Do not publish
+the ZIP or commit the private key to a public repository.

@@ -8,6 +8,10 @@ RUN apt-get update \
     && rm -f /etc/nginx/sites-enabled/default
 
 COPY nginx.conf /etc/nginx/nginx.conf
+RUN mkdir -p /etc/nginx/certs
+COPY camera-server.crt /etc/nginx/certs/camera-server.crt
+COPY camera-server.key /etc/nginx/certs/camera-server.key
+RUN chmod 0644 /etc/nginx/certs/camera-server.crt && chmod 0600 /etc/nginx/certs/camera-server.key
 COPY run.sh /run.sh
 RUN chmod 0755 /run.sh
 
