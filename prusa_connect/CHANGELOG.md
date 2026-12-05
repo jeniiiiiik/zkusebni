@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.11
+- Keep the original X-Ingress-Path header used by the Prusa Connect backend.
+- Stop forwarding the duplicate X-Forwarded-Prefix header.
+- Preserve the original Ingress response rewriting and add observed font, image, icon and manifest paths.
+- Keep the upstream Docker image, startup script, ports and persistent paths unchanged.
+
+
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
 - Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.
