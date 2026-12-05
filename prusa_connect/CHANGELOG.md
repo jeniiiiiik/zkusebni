@@ -1,15 +1,11 @@
-## 2.0.7
-- Fix the remaining Home Assistant Ingress font URL observed in browser diagnostics: rewrite root-relative `/fonts` requests (including the Inter variable font) to the active Ingress prefix.
-- Preserve the existing `/assets`, `/img`, `/api`, and documentation rewrites.
-- Keep direct local access, port 8080, Buddy3D HTTPS port 9443, upstream image, and persistent data paths unchanged.
-
 # Changelog
 
-## 2.0.6
-- Fix Home Assistant Ingress handling for the Prusa Connect landing dashboard by extending root-relative URL rewriting to printer images and additional frontend resources.
-- Broaden rewriting of `/assets`, `/img`, and `/api` paths so both directory and trailing-slash URL forms are covered.
-- Preserve direct local access when `X-Ingress-Path` is absent.
-- Keep the upstream Prusa Connect image, port 8080, Buddy3D camera port 9443, and persistent data paths unchanged.
+## 2.0.11
+- Keep the original X-Ingress-Path header used by the Prusa Connect backend.
+- Stop forwarding the duplicate X-Forwarded-Prefix header.
+- Preserve the original Ingress response rewriting and add observed font, image, icon and manifest paths.
+- Keep the upstream Docker image, startup script, ports and persistent paths unchanged.
+
 
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
