@@ -1,10 +1,5 @@
 # Changelog
 
-## 2.0.9
-- Start from the user-supplied known-working add-on archive (2.0.1) to preserve login/API behavior.
-- Keep its broad Ingress rewriting for `/assets/` and `/api/`; add matching rewrites for dashboard `/img/` and `/fonts/` resources.
-- Preserve the supplied Buddy3D camera setup, port mappings, upstream image, startup script and persistent paths.
-
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
 - Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.
