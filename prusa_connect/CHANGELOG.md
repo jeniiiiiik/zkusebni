@@ -1,7 +1,3 @@
-## 2.0.5
-- Fix Ingress proxy headers: forward only X-Forwarded-Prefix, with fallback for older Home Assistant releases.
-- Remove response-body URL rewriting and redirect rewriting; let the upstream app handle its Ingress prefix.
-
 # Changelog
 
 ## 2.0.0
