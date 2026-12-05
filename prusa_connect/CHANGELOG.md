@@ -1,3 +1,8 @@
+## 2.0.7
+- Fix the remaining Home Assistant Ingress font URL observed in browser diagnostics: rewrite root-relative `/fonts` requests (including the Inter variable font) to the active Ingress prefix.
+- Preserve the existing `/assets`, `/img`, `/api`, and documentation rewrites.
+- Keep direct local access, port 8080, Buddy3D HTTPS port 9443, upstream image, and persistent data paths unchanged.
+
 # Changelog
 
 ## 2.0.6
