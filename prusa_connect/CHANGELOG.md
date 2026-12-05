@@ -1,3 +1,9 @@
+## 2.0.8
+- Tighten Home Assistant Ingress URL rewriting to root-relative asset/API URL literals and CSS `url(...)` references.
+- Resolve the ingress prefix from `X-Ingress-Path`, with `X-Forwarded-Prefix` as a fallback.
+- Avoid rewriting URL fragments inside already-prefixed paths and unrelated response text.
+- Preserve direct local access and leave all existing ports, camera settings, upstream image, and persistent paths unchanged.
+
 ## 2.0.7
 - Fix the remaining Home Assistant Ingress font URL observed in browser diagnostics: rewrite root-relative `/fonts` requests (including the Inter variable font) to the active Ingress prefix.
 - Preserve the existing `/assets`, `/img`, `/api`, and documentation rewrites.
