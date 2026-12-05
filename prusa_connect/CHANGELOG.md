@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.6
+- Fix Home Assistant Ingress handling for the Prusa Connect landing dashboard by extending root-relative URL rewriting to printer images and additional frontend resources.
+- Broaden rewriting of `/assets`, `/img`, and `/api` paths so both directory and trailing-slash URL forms are covered.
+- Preserve direct local access when `X-Ingress-Path` is absent.
+- Keep the upstream Prusa Connect image, port 8080, Buddy3D camera port 9443, and persistent data paths unchanged.
+
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
 - Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.
