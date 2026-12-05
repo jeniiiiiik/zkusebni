@@ -1,10 +1,8 @@
-# Changelog
+## 2.0.5
+- Fix Ingress proxy headers: forward only X-Forwarded-Prefix, with fallback for older Home Assistant releases.
+- Remove response-body URL rewriting and redirect rewriting; let the upstream app handle its Ingress prefix.
 
-## 2.0.4
-- Rebuild the Ingress proxy configuration from the user-supplied known-working 2.0.1 archive.
-- Keep the original upstream image, login/API handling, ports, Buddy3D setup, startup script and persistent paths.
-- Apply consistent root-relative URL rewriting for frontend assets, API, printer images, fonts, icons and web manifest across response MIME types.
-- Disable upstream response compression for body rewriting and retain Ingress-aware redirect handling.
+# Changelog
 
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
