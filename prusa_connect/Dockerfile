@@ -1,3 +1,4 @@
+# Prusa Connect upstream image; keep the known-working base release.
 FROM ghcr.io/prusa3d/prusa-connect:0.1.0-beta.3
 
 USER root

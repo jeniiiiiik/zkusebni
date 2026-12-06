@@ -1,5 +1,5 @@
 name: "Prusa Connect"
-version: "2.0.29"
+version: "2.0.1"
 slug: "prusa_connect"
 description: "Self-hosted Prusa Connect server for managing 3D printers."
 url: "https://github.com/prusa3d/prusa-connect"
