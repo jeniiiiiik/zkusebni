@@ -10,6 +10,6 @@ COPY nginx.conf /etc/nginx/nginx.conf
 COPY run.sh /run.sh
 RUN chmod 0755 /run.sh
 
-EXPOSE 8080 8099 9443
+EXPOSE 8080 9443
 ENTRYPOINT ["/run.sh"]
 CMD ["core"]
