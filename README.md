@@ -1,6 +1,6 @@
 # Prusa Connect – Home Assistant add-on repository
 
-Repository for the Prusa Connect add-on. Add-on version: **2.0.7**; bundled upstream Prusa Connect version: **0.1.0-beta.3**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
+Repository for the Prusa Connect add-on. Add-on version: **2.0.31**; bundled upstream Prusa Connect version: **0.1.0-beta.4**. The add-on is intended for Home Assistant OS on `aarch64` and `amd64`.
 
 ## Installation
 
@@ -25,7 +25,7 @@ The web interface/API and printer listener use internal TCP port 8080. Nginx rew
 
 ## Upgrade notes
 
-The upstream beta.3 release can migrate the server database in a way that prevents older server versions from opening it. Back up Home Assistant before upgrading. If rollback is needed, restore the backup taken before the upgrade; do not rely on downgrading the container image alone.
+Back up Home Assistant before upgrading Prusa Connect. The upstream beta releases can migrate the server database in ways that prevent older server versions from opening it. If rollback is needed, restore the full backup taken before the upgrade; do not rely on downgrading the container image alone.
 
 ## Upstream
 
