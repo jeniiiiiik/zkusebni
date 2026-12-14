@@ -1,10 +1,15 @@
 # Changelog
 
+## 2.0.31
+- Update the bundled upstream Prusa Connect container image from 0.1.0-beta.3 to 0.1.0-beta.4.
+- Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.
+- Warn users to take a full Home Assistant backup before upgrading; upstream beta releases can change the database format and older versions may not be able to reopen it.
+- Beta.4 adds security hardening for modules and stored content, safer file replacement and G-code validation, camera rotation, printer address settings, and numerous printer, UI and transfer fixes.
+
 ## 2.0.0
 - Update the bundled upstream Prusa Connect container image from 0.1.0-beta.2 to 0.1.0-beta.3.
 - Preserve the Home Assistant add-on slug, Ingress proxy, port mapping, architectures and persistent mount paths.
 - Document the beta.3 database migration compatibility warning: take a full Home Assistant backup before upgrading and restore it for rollback to an older server version.
-
 
 ## 1.0.9
 - Include `text/html` in Nginx sub_filter response types so the initial HTML document rewrites absolute `/assets/` and `/api/` paths for Home Assistant Ingress.
@@ -34,7 +39,6 @@
 - Broaden response rewriting to every MIME type so embedded frontend entry documents and bundles with non-standard content types receive the Home Assistant Ingress prefix.
 - Forward both X-Ingress-Path and X-Forwarded-Prefix to the upstream server.
 - Keep the known-working Prusa Connect 0.1.0-beta.1 image and existing persistent mount paths; direct access remains unprefixed when no Ingress header is present.
-
 
 ## 1.0.10 (upstream update)
 - Keep the Home Assistant add-on version at 1.0.10.
